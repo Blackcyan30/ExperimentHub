@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ExperimentHub</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; }
+    header { background: #1f3b57; padding: 12px 24px; }
+    header h1 { color: #fff; margin: 0 0 8px; font-size: 20px; }
+    nav a { color: #cfe2f3; margin-right: 18px; text-decoration: none; }
+    main { padding: 20px 24px; }
+    table { border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
+    th { background: #e8eef4; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>ExperimentHub</h1>
+  <nav>
+    <a href="{{ url_for('experiments') }}">Experiments</a>
+  </nav>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

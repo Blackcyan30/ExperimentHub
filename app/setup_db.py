@@ -3,7 +3,7 @@ from pathlib import Path
 
 from pymysql.constants import CLIENT
 
-from db import get_connection, load_settings
+from db import get_connection
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SQL_FILES = ["schema.sql", "data.sql"]
@@ -26,10 +26,6 @@ def run_sql_file(conn, path):
 
 
 def main():
-    if load_settings()["DB_NAME"] != "experimenthub":
-        raise SystemExit("schema.sql always creates `experimenthub`; "
-                         "set DB_NAME=experimenthub in app/.env")
-
     conn = get_connection(use_database=False,
                           client_flag=CLIENT.MULTI_STATEMENTS)
     try:
