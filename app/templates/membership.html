@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add a researcher to a project</h2>
+
+{% if message %}<p class="ok">{{ message }}</p>{% endif %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<form method="post">
+  <label>Researcher ID <input name="researcher_id" list="researchers" value="{{ form.researcher_id }}"></label>
+  <label>Project ID <input name="project_id" list="projects" value="{{ form.project_id }}"></label>
+  <label>Join date <input name="join_date" type="date" value="{{ form.join_date }}"></label>
+  <label>Role <input name="project_role" value="{{ form.project_role }}"></label>
+  <button type="submit">Add</button>
+</form>
+
+<datalist id="researchers">
+  {% for r in researchers %}<option value="{{ r.researcher_id }}">{{ r.full_name }}</option>{% endfor %}
+</datalist>
+<datalist id="projects">
+  {% for p in projects %}<option value="{{ p.project_id }}">{{ p.title }}</option>{% endfor %}
+</datalist>
+
+<h3>Current memberships</h3>
+{% include "_table.html" %}
+{% endblock %}

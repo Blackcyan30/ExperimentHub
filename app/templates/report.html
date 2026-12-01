@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Model version runs ranked by F1 within each dataset</h2>
+<form method="get">
+  <label>Dataset
+    <select name="dataset">
+      <option value="">(all)</option>
+      {% for d in datasets %}
+      <option value="{{ d }}" {{ 'selected' if d == dataset }}>{{ d }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Run report</button>
+</form>
+{% include "_table.html" %}
+{% endblock %}

@@ -12,6 +12,9 @@
     table { border-collapse: collapse; font-size: 14px; }
     th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
     th { background: #e8eef4; }
+    form { margin: 12px 0; }
+    .ok { background: #e3f4e3; padding: 8px 12px; }
+    .error { background: #fbe4e4; padding: 8px 12px; font-family: monospace; }
   </style>
 </head>
 <body>
@@ -20,6 +23,8 @@
   <nav>
     <a href="{{ url_for('experiments') }}">Experiments</a>
     <a href="{{ url_for('search') }}">Search</a>
+    <a href="{{ url_for('report') }}">F1 Report</a>
+    <a href="{{ url_for('membership') }}">Add Member</a>
   </nav>
 </header>
 <main>

@@ -33,3 +33,17 @@ def fetch_all(sql, params=None):
             return columns, rows
     finally:
         conn.close()
+
+
+def execute(sql, params=None):
+    """Run an INSERT/UPDATE/DELETE. Rolls back and re-raises on a MySQL error."""
+    conn = get_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql, params)
+        conn.commit()
+    except pymysql.MySQLError:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
