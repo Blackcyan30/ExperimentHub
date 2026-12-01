@@ -7,6 +7,8 @@ CS 480 term project: a MySQL database for tracking ML research experiments, with
 - **MySQL 8**, running locally, user `root` with **no password**
 - **Python 3.10+**
 
+Connection settings (host, user, password, database) are at the top of `app/db.py`. The defaults are `localhost`, `root`, no password, `experimenthub`.
+
 ## Setup
 
 From the repository root, create and activate a virtual environment:
