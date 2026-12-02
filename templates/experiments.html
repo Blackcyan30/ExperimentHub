@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Experiments</h2>
+<form method="get">
+  <label>Researcher
+    <select name="researcher_id">
+      <option value="">All researchers</option>
+      {% for researcher in researchers %}
+      <option value="{{ researcher.researcher_id }}" {% if researcher_id == researcher.researcher_id %}selected{% endif %}>{{ researcher.full_name }} ({{ researcher.researcher_id }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Start date <input type="date" name="start_date" value="{{ start_date }}"></label>
+  <label>End date <input type="date" name="end_date" value="{{ end_date }}"></label>
+  <button type="submit">Filter</button>
+  <a href="{{ url_for('experiments') }}">Clear filters</a>
+</form>
+<p>Dates include both endpoints and apply to experiment start time. Experiments without a start time appear only when no date filter is set.</p>
+<p>{{ rows|length }} experiment(s).</p>
+<table>
+  <thead><tr><th>ID</th><th>Name</th><th>Researcher</th><th>Project</th><th>Dataset</th><th>Status</th><th>Start</th><th>End</th><th>Cost</th></tr></thead>
+  <tbody>
+    {% for row in rows %}
+    <tr><td>{{ row.experiment_id }}</td><td>{{ row.experiment_name }}</td><td>{{ row.researcher_name }}</td><td>{{ row.project_title }}</td><td>{{ row.dataset_name }}</td><td>{{ row.status }}</td><td>{{ row.start_time if row.start_time is not none else '' }}</td><td>{{ row.end_time if row.end_time is not none else '' }}</td><td>{{ row.computational_cost if row.computational_cost is not none else '' }}</td></tr>
+    {% else %}
+    <tr><td colspan="9">No experiments found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

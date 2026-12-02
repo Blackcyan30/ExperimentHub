@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add a researcher to a project</h2>
+{% if added %}<p>Membership added successfully.</p>{% endif %}
+<p>Enter existing researcher and project IDs, for example R2 and P2.</p>
+<form method="post">
+  <p><label>Researcher ID <input name="researcher_id" maxlength="12" value="{{ values.researcher_id }}" required></label></p>
+  <p><label>Project ID <input name="project_id" maxlength="12" value="{{ values.project_id }}" required></label></p>
+  <p><label>Join date <input type="date" name="join_date" value="{{ values.join_date }}" required></label></p>
+  <p><label>Project role <input name="project_role" maxlength="60" value="{{ values.project_role }}" required></label></p>
+  <button type="submit">Add member</button>
+</form>
+{% endblock %}

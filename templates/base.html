@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ExperimentHub</title>
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <h1>ExperimentHub</h1>
+  <nav>
+    <a href="{{ url_for('experiments') }}">Experiments</a> |
+    <a href="{{ url_for('report') }}">F1 rankings</a> |
+    <a href="{{ url_for('membership') }}">Add project member</a>
+  </nav>
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  {% block content %}{% endblock %}
+</body>
+</html>

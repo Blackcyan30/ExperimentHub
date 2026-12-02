@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>F1 performance rankings (Q7)</h2>
+<p>Runs are ranked within each dataset by descending F1 score. Ties share a rank. Only runs with an F1 result appear.</p>
+<table>
+  <thead><tr><th>Dataset ID</th><th>Model version ID</th><th>Experiment ID</th><th>F1 score</th><th>Rank</th></tr></thead>
+  <tbody>
+    {% for row in rows %}
+    <tr><td>{{ row.dataset_id }}</td><td>{{ row.model_version_id }}</td><td>{{ row.experiment_id }}</td><td>{{ row.f1_score }}</td><td>{{ row.performance_rank }}</td></tr>
+    {% else %}
+    <tr><td colspan="5">No F1 results found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
